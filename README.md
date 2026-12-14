@@ -1,7 +1,8 @@
 # CPI indicator screening - replication package
 
 Replication package for a four-rule screening protocol for composite indicators, applied to the
-City Prosperity Index: 62 indicators for one city over two years. The package holds the data, the
+City Prosperity Index: 62 indicators for one city over two years, as set out in *Screening 62 City
+Indicators for Two-Year Comparison: A Feasibility Framework, with Evidence from Alexandria*. The package holds the data, the
 simulation engine and the analysis scripts, so the experiments behind the reported numbers can be
 run again rather than taken on trust. The text of the paper is not distributed here.
 
@@ -42,3 +43,10 @@ python3 run_all.py --analysis   # analysis only, seconds; reads data/ and does n
 `sim/mnar_table.json` against `data/mnar.json`, `sim/fam62.json` against
 `data/family_membership_62.json`, and `sim/bias_sensitivity.json` against
 `data/bias_sensitivity.json`.
+
+## Citation
+
+If you use this package, cite the paper:
+
+> Screening 62 City Indicators for Two-Year Comparison: A Feasibility Framework, with Evidence
+> from Alexandria. ICCAE-18, 2026.

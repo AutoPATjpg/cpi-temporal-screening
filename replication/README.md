@@ -1,9 +1,10 @@
 # Replication package: screening 62 city indicators over two years
 
 This package holds the data, the simulation engine and the analysis scripts behind
-the reported results. Every reported number comes from a file in `data/` or from a
-computation over one, and the engine that produced those files is here, so the experiments
-can be run again rather than taken on trust.
+*Screening 62 City Indicators for Two-Year Comparison: A Feasibility Framework, with
+Evidence from Alexandria*. Every number printed in the paper comes from a file in `data/`
+or from a computation over one, and the engine that produced those files is here, so the
+experiments can be run again rather than taken on trust.
 
 ## Run it
 
@@ -114,3 +115,9 @@ network access. One workbook used while preparing the UN-Habitat comparison, the
 file, is not part of the package because no reported number depends on it: the comparison
 reads `UNHabitat_CPI_global_base_2016.xlsx` and the city panel instead.
 
+## Citation
+
+If you use this package, cite the paper:
+
+> Screening 62 City Indicators for Two-Year Comparison: A Feasibility Framework, with Evidence
+> from Alexandria. ICCAE-18, 2026.
