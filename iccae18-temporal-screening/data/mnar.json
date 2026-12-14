@@ -1,0 +1,137 @@
+{
+ "meta": {
+  "design": "Masking that follows performance, on the harness of Table 15 (trace.py): 62 indicators, 120 simulated cities, one target year (2024), composite = mean of dimension means, arms recover/empty/carry. The probability that an indicator is hidden is weighted by exp(-k times its standardised score); k=0 is the random draw of Table 15 and reproduces it exactly.",
+  "reps": 120,
+  "target_year": 2024,
+  "limit": "One target year, so the harness cannot say whether performance-following masking would reverse the direction of a comparison between two years."
+ },
+ "table22": {
+  "Random (Table 15)": {
+   "recover_30": [
+    0.36,
+    0.1,
+    0.77
+   ],
+   "empty_30": [
+    3.49,
+    1.76,
+    6.18
+   ],
+   "recover_50": [
+    0.57,
+    0.25,
+    1.24
+   ],
+   "empty_50": [
+    5.88,
+    2.73,
+    9.05
+   ],
+   "beats_30": 0.91,
+   "beats_50": 0.9
+  },
+  "Follows performance, k = 0.5": {
+   "recover_30": [
+    0.3,
+    0.15,
+    0.89
+   ],
+   "empty_30": [
+    5.71,
+    3.21,
+    8.4
+   ],
+   "recover_50": [
+    0.56,
+    0.25,
+    1.1
+   ],
+   "empty_50": [
+    11.31,
+    5.27,
+    16.08
+   ],
+   "beats_30": 0.94,
+   "beats_50": 0.96
+  },
+  "Follows performance, k = 1.0": {
+   "recover_30": [
+    0.31,
+    0.15,
+    0.87
+   ],
+   "empty_30": [
+    11.2,
+    7.57,
+    14.58
+   ],
+   "recover_50": [
+    0.58,
+    0.28,
+    1.21
+   ],
+   "empty_50": [
+    18.24,
+    14.63,
+    22.73
+   ],
+   "beats_30": 0.98,
+   "beats_50": 1.0
+  },
+  "Follows performance, k = 2.0": {
+   "recover_30": [
+    0.34,
+    0.17,
+    1.04
+   ],
+   "empty_30": [
+    18.49,
+    15.4,
+    22.88
+   ],
+   "recover_50": [
+    0.58,
+    0.26,
+    1.29
+   ],
+   "empty_50": [
+    23.27,
+    19.58,
+    28.5
+   ],
+   "beats_30": 1.0,
+   "beats_50": 1.0
+  }
+ },
+ "bounds_check": {
+  "note": "Per hidden cell at 30 per cent hidden: median score error of the recovered value, interior cells (true score 5 to 95) against cells at a bound (<=5 or >=95).",
+  "k=0.0": {
+   "interior_n": 586,
+   "interior_median": 1.9,
+   "bound_n": 528,
+   "bound_median": 0.0,
+   "bound_share": 0.47
+  },
+  "k=0.5": {
+   "interior_n": 666,
+   "interior_median": 1.8,
+   "bound_n": 468,
+   "bound_median": 0.0,
+   "bound_share": 0.41
+  },
+  "k=1.0": {
+   "interior_n": 748,
+   "interior_median": 1.7,
+   "bound_n": 473,
+   "bound_median": 0.1,
+   "bound_share": 0.39
+  },
+  "k=2.0": {
+   "interior_n": 894,
+   "interior_median": 1.5,
+   "bound_n": 468,
+   "bound_median": 0.1,
+   "bound_share": 0.34
+  }
+ }
+}

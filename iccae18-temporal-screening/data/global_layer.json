@@ -1,0 +1,56 @@
+{
+ "cities": 203,
+ "indicators": 11,
+ "pairs": 1831,
+ "median_gap": 12.0,
+ "balanced_cities": 129,
+ "balanced_indicators": 7,
+ "indicator_names": [
+  "Sufficient living area",
+  "Improved sanitation",
+  "Durable floor",
+  "Improved water",
+  "Basic sanitation (SDG)",
+  "Clean fuel",
+  "Basic drinking water (SDG)"
+ ],
+ "earliest": {
+  "label": "earliest",
+  "n": 129,
+  "k": 7,
+  "rbar": 0.156,
+  "alpha": 0.565,
+  "pc1": 37.9,
+  "pc2": 16.0,
+  "loo_min": 0.96
+ },
+ "latest": {
+  "label": "latest",
+  "n": 129,
+  "k": 7,
+  "rbar": 0.24,
+  "alpha": 0.688,
+  "pc1": 44.0,
+  "pc2": 19.3,
+  "loo_min": 0.967
+ },
+ "within": {
+  "label": "within-city change",
+  "n": 129,
+  "k": 7,
+  "rbar": 0.084,
+  "alpha": 0.39,
+  "pc1": 24.5,
+  "pc2": 23.1,
+  "loo_min": 0.948
+ },
+ "rank_stability": 0.675,
+ "data_quality": {
+  "cells_in_source": 24520,
+  "cells_with_duplicate_rows": 718,
+  "complementary_pairs_kept": 225,
+  "ambiguous_dropped": 493,
+  "electricity_duplicate_cells": 656,
+  "electricity_cities_two_years": 118
+ }
+}

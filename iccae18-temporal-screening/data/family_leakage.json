@@ -1,0 +1,84 @@
+{
+ "meta": {
+  "question": "Does an indicator's own measured behaviour, which took part in forming the recovered families of section 4.4, drive the method the family then recommends for it in section 4.5?",
+  "design": "The signature clustering (ward, K=3, silhouette 0.331, ARI against the printed families 0.154) was rebuilt with each of the 62 indicators removed in turn; the held-out indicator was placed by the nearest centroid and, separately, by its nearest neighbour. Replicates 120 per indicator, the base of section 4.5 (59,510 decisions).",
+  "gate": {
+   "k": 3,
+   "sizes": [
+    37,
+    21,
+    4
+   ],
+   "silhouette": 0.331,
+   "ari_family": 0.154,
+   "decisions": 59510,
+   "reproduced": true
+  }
+ },
+ "family_change": {
+  "centroid": {
+   "indicators_changed": 4,
+   "of": 62,
+   "share": 0.065,
+   "identical_member_set": 43,
+   "mean_jaccard": 0.89
+  },
+  "nearest_neighbour": {
+   "indicators_changed": 1,
+   "of": 62,
+   "share": 0.016,
+   "identical_member_set": 45,
+   "mean_jaccard": 0.93
+  }
+ },
+ "recommendation_change": {
+  "centroid": {
+   "cells_changed": 15,
+   "of": 1488,
+   "share": 0.01
+  },
+  "nearest_neighbour": {
+   "cells_changed": 6,
+   "of": 1488,
+   "share": 0.004
+  }
+ },
+ "arms": {
+  "own series (leave-one-out)": {
+   "median": 0.87,
+   "mean": 2.82,
+   "hit": 0.382,
+   "n": 59510
+  },
+  "extracted cluster K=5, full 62": {
+   "median": 0.53,
+   "mean": 2.5,
+   "hit": 0.435,
+   "n": 58550
+  },
+  "extracted signature K=3, full 62": {
+   "median": 0.11,
+   "mean": 2.25,
+   "hit": 0.489,
+   "n": 59509
+  },
+  "always carry": {
+   "median": 1.29,
+   "mean": 3.64,
+   "hit": 0.286,
+   "n": 59510
+  },
+  "extracted signature K=3, nested by centroid": {
+   "median": 0.11,
+   "mean": 2.25,
+   "hit": 0.488,
+   "n": 59509
+  },
+  "extracted signature K=3, nested by nearest neighbour": {
+   "median": 0.11,
+   "mean": 2.25,
+   "hit": 0.489,
+   "n": 59509
+  }
+ }
+}

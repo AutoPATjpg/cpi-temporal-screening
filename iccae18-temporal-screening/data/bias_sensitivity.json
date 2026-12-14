@@ -1,0 +1,46 @@
+{
+ "meta": {
+  "reps": 200,
+  "seed": 301,
+  "hidden_share": 0.3,
+  "note": "Median absolute error of the city composite in points for the independent-error design of section 4.8, at 30 and 50 per cent of the indicators substituted, as the size of the definitional bias moves. The bias is a shift in the score of the affected indicators shared inside the dimension, plus an idiosyncratic draw of 3 points per cell. The temporal and empty arms are drawn before the bias is applied, so they do not move between runs. Rank inversion is the share of runs in which two cities less than a point apart are ordered wrongly, over the 37 runs of that band in Table 16."
+ },
+ "runs": {
+  "4 and 2": {
+   "definitional_30": 1.012,
+   "empty_30": 1.808,
+   "temporal_30": 0.33,
+   "definitional_50": 1.7,
+   "rank_inversion_under1_definitional": 21.6,
+   "rank_inversion_under1_temporal": 13.5,
+   "rank_n": 37
+  },
+  "7 and 4": {
+   "definitional_30": 1.802,
+   "empty_30": 1.808,
+   "temporal_30": 0.33,
+   "definitional_50": 2.956,
+   "rank_inversion_under1_definitional": 29.7,
+   "rank_inversion_under1_temporal": 13.5,
+   "rank_n": 37
+  },
+  "8 and 4": {
+   "definitional_30": 2.062,
+   "empty_30": 1.808,
+   "temporal_30": 0.33,
+   "definitional_50": 3.404,
+   "rank_inversion_under1_definitional": 29.7,
+   "rank_inversion_under1_temporal": 13.5,
+   "rank_n": 37
+  },
+  "12 and 8": {
+   "definitional_30": 2.963,
+   "empty_30": 1.808,
+   "temporal_30": 0.33,
+   "definitional_50": 5.012,
+   "rank_inversion_under1_definitional": 32.4,
+   "rank_inversion_under1_temporal": 13.5,
+   "rank_n": 37
+  }
+ }
+}

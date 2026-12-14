@@ -1,0 +1,250 @@
+{
+ "P1.1": {
+  "fam62": 2,
+  "paper_fam": "per-capita shares"
+ },
+ "P1.2": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "P1.3": {
+  "fam62": 3,
+  "paper_fam": "demographic and income averages"
+ },
+ "P2.1": {
+  "fam62": 1,
+  "paper_fam": "densities"
+ },
+ "P2.2": {
+  "fam62": 3,
+  "paper_fam": "composite indices"
+ },
+ "P3.1": {
+  "fam62": 3,
+  "paper_fam": "shares of a whole"
+ },
+ "P3.2": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "P3.3": {
+  "fam62": 3,
+  "paper_fam": "shares of a whole"
+ },
+ "ID1.1": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ID1.2": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ID1.3": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ID1.4": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ID1.5": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ID1.6": {
+  "fam62": 1,
+  "paper_fam": "densities"
+ },
+ "ID2.1": {
+  "fam62": 1,
+  "paper_fam": "densities"
+ },
+ "ID2.2": {
+  "fam62": 1,
+  "paper_fam": "densities"
+ },
+ "ID3.1": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ID3.2": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ID3.3": {
+  "fam62": 3,
+  "paper_fam": "measurement levels"
+ },
+ "ID4.1": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "ID4.2": {
+  "fam62": 3,
+  "paper_fam": "access and time"
+ },
+ "ID4.3": {
+  "fam62": 2,
+  "paper_fam": "per-capita shares"
+ },
+ "ID4.4": {
+  "fam62": 3,
+  "paper_fam": "event rates"
+ },
+ "ID4.5": {
+  "fam62": 3,
+  "paper_fam": "ratios between two quantities"
+ },
+ "ID5.1": {
+  "fam62": 1,
+  "paper_fam": "densities"
+ },
+ "ID5.2": {
+  "fam62": 1,
+  "paper_fam": "densities"
+ },
+ "ID5.3": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "QOL1.1": {
+  "fam62": 3,
+  "paper_fam": "demographic and income averages"
+ },
+ "QOL1.2": {
+  "fam62": 3,
+  "paper_fam": "event rates"
+ },
+ "QOL1.3": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "QOL1.4": {
+  "fam62": 3,
+  "paper_fam": "event rates"
+ },
+ "QOL2.1": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "QOL2.2": {
+  "fam62": 3,
+  "paper_fam": "demographic and income averages"
+ },
+ "QOL2.3": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "QOL2.4": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "QOL3.1": {
+  "fam62": 3,
+  "paper_fam": "event rates"
+ },
+ "QOL3.2": {
+  "fam62": 3,
+  "paper_fam": "event rates"
+ },
+ "QOL4.1": {
+  "fam62": 3,
+  "paper_fam": "access and time"
+ },
+ "QOL4.2": {
+  "fam62": 2,
+  "paper_fam": "per-capita shares"
+ },
+ "ESI1.1": {
+  "fam62": 3,
+  "paper_fam": "composite indices"
+ },
+ "ESI1.2": {
+  "fam62": 3,
+  "paper_fam": "shares of a whole"
+ },
+ "ESI2.1": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "ESI2.2": {
+  "fam62": 3,
+  "paper_fam": "shares of a whole"
+ },
+ "ESI3.1": {
+  "fam62": 3,
+  "paper_fam": "ratios between two quantities"
+ },
+ "ESI3.2": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "ESI3.3": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "ESI4.1": {
+  "fam62": 3,
+  "paper_fam": "composite indices"
+ },
+ "ES1.1": {
+  "fam62": 3,
+  "paper_fam": "absolute counts"
+ },
+ "ES1.2": {
+  "fam62": 3,
+  "paper_fam": "measurement levels"
+ },
+ "ES1.3": {
+  "fam62": 2,
+  "paper_fam": "per-capita shares"
+ },
+ "ES2.1": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ES2.2": {
+  "fam62": 3,
+  "paper_fam": "coverage shares"
+ },
+ "ES2.3": {
+  "fam62": 3,
+  "paper_fam": "shares of a whole"
+ },
+ "ES3.1": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "UGL1.1": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "UGL1.2": {
+  "fam62": 3,
+  "paper_fam": "institutional and procedural"
+ },
+ "UGL1.3": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "UGL2.1": {
+  "fam62": 3,
+  "paper_fam": "shares of a whole"
+ },
+ "UGL2.2": {
+  "fam62": 3,
+  "paper_fam": "institutional and procedural"
+ },
+ "UGL2.3": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "UGL2.4": {
+  "fam62": 1,
+  "paper_fam": "shares of a whole"
+ },
+ "UGL3.1": {
+  "fam62": 3,
+  "paper_fam": "composite indices"
+ }
+}

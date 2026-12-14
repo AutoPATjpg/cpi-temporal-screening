@@ -1,0 +1,344 @@
+{
+ "no_internet": {
+  "n_core": 17,
+  "complete": 221,
+  "table": {
+   "random@30": {
+    "carry1": {
+     "rho": 0.899,
+     "mae": 2.92,
+     "top10": 8
+    },
+    "donor5": {
+     "rho": 0.928,
+     "mae": 2.36,
+     "top10": 8
+    },
+    "country": {
+     "rho": 0.94,
+     "mae": 1.94,
+     "top10": 10
+    },
+    "empty": {
+     "rho": 0.841,
+     "mae": 4.43,
+     "top10": 6
+    },
+    "rule_abstain": {
+     "rho": 0.893,
+     "mae": 3.29,
+     "top10": 7
+    }
+   },
+   "mnar1.0@30": {
+    "carry1": {
+     "rho": 0.902,
+     "mae": 3.67,
+     "top10": 7
+    },
+    "donor5": {
+     "rho": 0.935,
+     "mae": 3.62,
+     "top10": 7
+    },
+    "country": {
+     "rho": 0.945,
+     "mae": 2.79,
+     "top10": 10
+    },
+    "empty": {
+     "rho": 0.876,
+     "mae": 8.8,
+     "top10": 7
+    },
+    "rule_abstain": {
+     "rho": 0.886,
+     "mae": 5.59,
+     "top10": 6
+    }
+   },
+   "random@50": {
+    "carry1": {
+     "rho": 0.799,
+     "mae": 4.15,
+     "top10": 7
+    },
+    "donor5": {
+     "rho": 0.868,
+     "mae": 3.23,
+     "top10": 8
+    },
+    "country": {
+     "rho": 0.896,
+     "mae": 2.51,
+     "top10": 10
+    },
+    "empty": {
+     "rho": 0.756,
+     "mae": 6.17,
+     "top10": 5
+    },
+    "rule_abstain": {
+     "rho": 0.811,
+     "mae": 4.32,
+     "top10": 7
+    }
+   },
+   "mnar1.0@50": {
+    "carry1": {
+     "rho": 0.753,
+     "mae": 6.33,
+     "top10": 5
+    },
+    "donor5": {
+     "rho": 0.851,
+     "mae": 5.66,
+     "top10": 6
+    },
+    "country": {
+     "rho": 0.901,
+     "mae": 3.69,
+     "top10": 10
+    },
+    "empty": {
+     "rho": 0.825,
+     "mae": 14.11,
+     "top10": 6
+    },
+    "rule_abstain": {
+     "rho": 0.796,
+     "mae": 8.81,
+     "top10": 4
+    }
+   }
+  }
+ },
+ "no_zeros": {
+  "n_core": 17,
+  "complete": 221,
+  "table": {
+   "random@30": {
+    "carry1": {
+     "rho": 0.901,
+     "mae": 3.01,
+     "top10": 8
+    },
+    "donor5": {
+     "rho": 0.928,
+     "mae": 2.51,
+     "top10": 8
+    },
+    "country": {
+     "rho": 0.931,
+     "mae": 2.33,
+     "top10": 9
+    },
+    "empty": {
+     "rho": 0.854,
+     "mae": 4.42,
+     "top10": 5
+    },
+    "rule_abstain": {
+     "rho": 0.896,
+     "mae": 3.26,
+     "top10": 7
+    }
+   },
+   "mnar1.0@30": {
+    "carry1": {
+     "rho": 0.902,
+     "mae": 3.95,
+     "top10": 7
+    },
+    "donor5": {
+     "rho": 0.927,
+     "mae": 3.75,
+     "top10": 6
+    },
+    "country": {
+     "rho": 0.939,
+     "mae": 3.19,
+     "top10": 9
+    },
+    "empty": {
+     "rho": 0.89,
+     "mae": 8.86,
+     "top10": 6
+    },
+    "rule_abstain": {
+     "rho": 0.9,
+     "mae": 5.55,
+     "top10": 6
+    }
+   },
+   "random@50": {
+    "carry1": {
+     "rho": 0.803,
+     "mae": 4.16,
+     "top10": 7
+    },
+    "donor5": {
+     "rho": 0.875,
+     "mae": 3.32,
+     "top10": 7
+    },
+    "country": {
+     "rho": 0.898,
+     "mae": 2.83,
+     "top10": 9
+    },
+    "empty": {
+     "rho": 0.765,
+     "mae": 6.19,
+     "top10": 4
+    },
+    "rule_abstain": {
+     "rho": 0.833,
+     "mae": 4.35,
+     "top10": 6
+    }
+   },
+   "mnar1.0@50": {
+    "carry1": {
+     "rho": 0.776,
+     "mae": 6.46,
+     "top10": 5
+    },
+    "donor5": {
+     "rho": 0.858,
+     "mae": 5.77,
+     "top10": 5
+    },
+    "country": {
+     "rho": 0.907,
+     "mae": 4.07,
+     "top10": 9
+    },
+    "empty": {
+     "rho": 0.846,
+     "mae": 14.29,
+     "top10": 7
+    },
+    "rule_abstain": {
+     "rho": 0.824,
+     "mae": 8.68,
+     "top10": 4
+    }
+   }
+  }
+ },
+ "homicide30": {
+  "n_core": 17,
+  "complete": 223,
+  "table": {
+   "random@30": {
+    "carry1": {
+     "rho": 0.917,
+     "mae": 2.69,
+     "top10": 8
+    },
+    "donor5": {
+     "rho": 0.936,
+     "mae": 2.3,
+     "top10": 9
+    },
+    "country": {
+     "rho": 0.945,
+     "mae": 1.95,
+     "top10": 9
+    },
+    "empty": {
+     "rho": 0.87,
+     "mae": 4.31,
+     "top10": 6
+    },
+    "rule_abstain": {
+     "rho": 0.908,
+     "mae": 3.16,
+     "top10": 7
+    }
+   },
+   "mnar1.0@30": {
+    "carry1": {
+     "rho": 0.909,
+     "mae": 3.57,
+     "top10": 8
+    },
+    "donor5": {
+     "rho": 0.942,
+     "mae": 3.41,
+     "top10": 7
+    },
+    "country": {
+     "rho": 0.949,
+     "mae": 2.81,
+     "top10": 9
+    },
+    "empty": {
+     "rho": 0.9,
+     "mae": 8.67,
+     "top10": 7
+    },
+    "rule_abstain": {
+     "rho": 0.907,
+     "mae": 5.37,
+     "top10": 6
+    }
+   },
+   "random@50": {
+    "carry1": {
+     "rho": 0.817,
+     "mae": 4.08,
+     "top10": 7
+    },
+    "donor5": {
+     "rho": 0.879,
+     "mae": 3.21,
+     "top10": 8
+    },
+    "country": {
+     "rho": 0.909,
+     "mae": 2.48,
+     "top10": 9
+    },
+    "empty": {
+     "rho": 0.768,
+     "mae": 6.1,
+     "top10": 5
+    },
+    "rule_abstain": {
+     "rho": 0.831,
+     "mae": 4.35,
+     "top10": 6
+    }
+   },
+   "mnar1.0@50": {
+    "carry1": {
+     "rho": 0.77,
+     "mae": 6.03,
+     "top10": 5
+    },
+    "donor5": {
+     "rho": 0.874,
+     "mae": 5.43,
+     "top10": 6
+    },
+    "country": {
+     "rho": 0.914,
+     "mae": 3.65,
+     "top10": 9
+    },
+    "empty": {
+     "rho": 0.852,
+     "mae": 14.17,
+     "top10": 7
+    },
+    "rule_abstain": {
+     "rho": 0.842,
+     "mae": 8.35,
+     "top10": 5
+    }
+   }
+  }
+ }
+}
