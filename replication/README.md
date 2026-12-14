@@ -51,7 +51,7 @@ package reproduces the numbers, not the typesetting.
 
 ## Rebuild, in order
 
-    cd replication_package
+    cd replication
     python3 analysis/final_numbers.py
     python3 analysis/stress_unmeasured_rungs.py
     python3 analysis/bias_sensitivity.py
