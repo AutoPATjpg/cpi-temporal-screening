@@ -1,0 +1,65 @@
+{
+ "Gross governorate product per capita, current prices": {
+  "family": "per-capita",
+  "mu": 0.205472,
+  "sd": 0.072757,
+  "rho": 0.992,
+  "n": 9
+ },
+ "Infant mortality rate": {
+  "family": "event rate",
+  "mu": -0.001139,
+  "sd": 0.110241,
+  "rho": 0.729,
+  "n": 21
+ },
+ "Neonatal mortality rate": {
+  "family": "event rate",
+  "mu": -0.033786000000000004,
+  "sd": 0.151936,
+  "rho": -0.391,
+  "n": 9
+ },
+ "P2.1 Economic Density (City Product / city area)": {
+  "family": "density",
+  "mu": 0.13089499999999998,
+  "sd": 0.127972,
+  "rho": 0.931,
+  "n": 9
+ },
+ "Physicians Density": {
+  "family": "density",
+  "mu": -0.152061,
+  "sd": 0.300836,
+  "rho": 0.721,
+  "n": 6
+ },
+ "Traffic Fatalities": {
+  "family": "event rate",
+  "mu": 0.172635,
+  "sd": 0.479953,
+  "rho": 0.599,
+  "n": 7
+ },
+ "Under-five mortality rate": {
+  "family": "event rate",
+  "mu": -0.006249,
+  "sd": 0.116645,
+  "rho": 0.651,
+  "n": 19
+ },
+ "Unemployment Rate": {
+  "family": "share of a whole",
+  "mu": -0.017833,
+  "sd": 0.20028500000000002,
+  "rho": 0.692,
+  "n": 17
+ },
+ "Women in the Workforce": {
+  "family": "share of a whole",
+  "mu": 0.0058460000000000005,
+  "sd": 0.08782999999999999,
+  "rho": 0.292,
+  "n": 10
+ }
+}

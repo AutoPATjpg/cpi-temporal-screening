@@ -2,8 +2,8 @@
 """v10 numbers on the calc agent's corrected file: tolerance from the file's cell table, cap on."""
 import openpyxl, collections, re, statistics as st, json
 import numpy as np
-WB='/downloads/CPI_Alexandria_2014_2024_final_FINAL-f3699cd4.xlsx'
-V5='/downloads/CPI_62_V2_Ladder_v5-1ee71d2f.xlsx'
+WB='data/CPI_Alexandria_2014_2024_final_FINAL-f3699cd4.xlsx'
+V5='data/CPI_62_V2_Ladder_v5-1ee71d2f.xlsx'
 DIMS=['P','ID','QOL','ESI','ES','UGL']
 rows=[r for r in list(openpyxl.load_workbook(WB,data_only=True,read_only=True)['القيم النهائية'].iter_rows(values_only=True))[1:] if r[0]]
 def num(x):

@@ -1,48 +1,44 @@
 # CPI indicator screening - replication package
 
-This repository holds the replication package for a four-rule screening protocol for composite
-indicators, applied to the City Prosperity Index. The package recomputes the Alexandria numbers
-that sections 4 and 6 of the paper report, from the workbooks and the fixed table data. The text of
-the paper itself is not included: no manuscript and no manuscript-building script is distributed
-here.
+Replication package for a four-rule screening protocol for composite indicators, applied to the
+City Prosperity Index: 62 indicators for one city over two years. The package holds the data, the
+simulation engine and the analysis scripts, so the experiments behind the reported numbers can be
+run again rather than taken on trust. The text of the paper is not distributed here.
 
 Everything is in [`replication/`](replication/):
 
-- `analysis/` - 13 scripts that recompute the reported numbers and the sensitivity runs
-- `data/` - 16 input files: the workbooks, the published base tables and the fixed run outputs
-- `tables_src.py`, `tables_practice_v10.py` - the table data the paper reports
-- `refs_v10.py` - the 75-entry reference list, in order of first appearance
-- `verify.py` - mechanical checks on the built documents (those documents are not in this package)
+- `run_all.py` - the single entry point for the whole package
+- `data/` - the inputs and the stored outputs the reported numbers are read from
+- `sim/` - the simulation engine, its calibration files and the stored 120-city base
+- `analysis/` - the scripts that turn `data/` into the reported values
 - `README.md` - the full description of the package, file by file
 
 ## Requirements
 
-python3 with `openpyxl`, `pandas`, `numpy` and `scipy`. One input, the published global base
-workbook, is an old-format Excel file (pre-2007 `.xls`) carrying an `.xlsx` extension, so `xlrd` is
-needed as well as `openpyxl`.
+Python 3.8 or later with `numpy`, `pandas`, `scipy` and `openpyxl`. One input, the published global
+base workbook, is an old-format Excel file (pre-2007 `.xls`) carrying an `.xlsx` extension, so
+`xlrd` is needed as well as `openpyxl`. Nothing is downloaded and nothing is written outside the
+package.
 
 ## Run
 
 ```
 cd replication
-python3 analysis/final_numbers.py
-python3 analysis/v10b_numbers.py
-python3 analysis/stress_unmeasured_rungs.py
-python3 analysis/bias_sensitivity.py
-python3 analysis/family_leakage.py
-python3 analysis/mnar.py
-python3 analysis/transfer_test.py
-python3 analysis/transfer_sensitivity.py
-python3 analysis/global_layer.py
-python3 analysis/egypt_unemployment.py
+python3 run_all.py
 ```
 
-Each script prints the values it recomputes and fails loudly if one does not come out.
+About three minutes on one core. It runs the engine in `sim/`, compares three of the regenerated
+outputs with the copies shipped in `data/`, then runs the analysis scripts and prints the reported
+numbers beside the values they recompute.
 
-## What is not in the package
+Narrower runs:
 
-The paper text and the scripts that build the documents are not distributed here. The simulation
-engine that generated the values of the tables in section 4 is not part of this release; its
-outputs are fixed as table data. The SIDRA and CAPMAS extracts behind two of the cross-country
-tables are not redistributed. Every external input that is included is a published report or
-dataset, listed in the reference list.
+```
+python3 run_all.py --engine     # engine only, about two minutes
+python3 run_all.py --analysis   # analysis only, seconds; reads data/ and does not simulate
+```
+
+`run_all.py` prints `MATCH` only when a regenerated file equals its shipped copy value for value:
+`sim/mnar_table.json` against `data/mnar.json`, `sim/fam62.json` against
+`data/family_membership_62.json`, and `sim/bias_sensitivity.json` against
+`data/bias_sensitivity.json`.
