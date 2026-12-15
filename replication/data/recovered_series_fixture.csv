@@ -1,0 +1,108 @@
+indicator,family,year,value,source
+Infant mortality rate,event rate,2005,17.50,placeholder
+Infant mortality rate,event rate,2006,17.50,placeholder
+Infant mortality rate,event rate,2007,17.50,recovered
+Infant mortality rate,event rate,2008,17.60,recovered
+Infant mortality rate,event rate,2009,16.00,recovered
+Infant mortality rate,event rate,2010,17.00,recovered
+Infant mortality rate,event rate,2011,17.40,recovered
+Infant mortality rate,event rate,2012,17.60,recovered
+Infant mortality rate,event rate,2013,20.10,recovered
+Infant mortality rate,event rate,2014,22.70,recovered
+Infant mortality rate,event rate,2015,25.20,recovered
+Infant mortality rate,event rate,2016,24.20,recovered
+Infant mortality rate,event rate,2017,23.20,recovered
+Infant mortality rate,event rate,2018,23.60,recovered
+Infant mortality rate,event rate,2019,24.40,recovered
+Infant mortality rate,event rate,2020,23.00,recovered
+Infant mortality rate,event rate,2021,19.40,recovered
+Infant mortality rate,event rate,2022,21.30,recovered
+Infant mortality rate,event rate,2023,21.40,recovered
+Infant mortality rate,event rate,2024,26.30,recovered
+Infant mortality rate,event rate,2025,21.70,recovered
+Under-five mortality rate,event rate,2007,28.20,recovered
+Under-five mortality rate,event rate,2008,21.20,recovered
+Under-five mortality rate,event rate,2009,20.00,recovered
+Under-five mortality rate,event rate,2010,21.50,recovered
+Under-five mortality rate,event rate,2011,20.20,recovered
+Under-five mortality rate,event rate,2012,20.40,recovered
+Under-five mortality rate,event rate,2013,24.29,recovered
+Under-five mortality rate,event rate,2014,26.80,recovered
+Under-five mortality rate,event rate,2015,29.60,recovered
+Under-five mortality rate,event rate,2016,28.30,recovered
+Under-five mortality rate,event rate,2017,27.60,recovered
+Under-five mortality rate,event rate,2018,27.70,recovered
+Under-five mortality rate,event rate,2019,28.70,recovered
+Under-five mortality rate,event rate,2020,27.65,recovered
+Under-five mortality rate,event rate,2021,24.75,recovered
+Under-five mortality rate,event rate,2022,24.40,recovered
+Under-five mortality rate,event rate,2023,25.20,recovered
+Under-five mortality rate,event rate,2024,30.35,recovered
+Under-five mortality rate,event rate,2025,25.20,recovered
+Neonatal mortality rate,event rate,2014,19.00,placeholder
+Neonatal mortality rate,event rate,2016,15.20,placeholder
+Neonatal mortality rate,event rate,2017,15.40,placeholder
+Neonatal mortality rate,event rate,2018,15.60,placeholder
+Neonatal mortality rate,event rate,2019,15.80,recovered
+Neonatal mortality rate,event rate,2020,15.70,recovered
+Neonatal mortality rate,event rate,2021,14.15,recovered
+Neonatal mortality rate,event rate,2024,18.40,recovered
+Neonatal mortality rate,event rate,2025,14.50,recovered
+Traffic Fatalities,event rate,2010,2.30,recovered
+Traffic Fatalities,event rate,2011,1.60,recovered
+Traffic Fatalities,event rate,2013,4.64,recovered
+Traffic Fatalities,event rate,2014,4.71,recovered
+Traffic Fatalities,event rate,2016,5.23779974582122,recovered
+Traffic Fatalities,event rate,2024,6.60,recovered
+Traffic Fatalities,event rate,2025,6.48,recovered
+Unemployment Rate,share of a whole,2009,14.10,recovered
+Unemployment Rate,share of a whole,2010,12.10,recovered
+Unemployment Rate,share of a whole,2011,19.70,recovered
+Unemployment Rate,share of a whole,2012,17.30,recovered
+Unemployment Rate,share of a whole,2013,18.90,recovered
+Unemployment Rate,share of a whole,2014,18.40,recovered
+Unemployment Rate,share of a whole,2015,16.10,recovered
+Unemployment Rate,share of a whole,2016,14.30,recovered
+Unemployment Rate,share of a whole,2017,13.60,recovered
+Unemployment Rate,share of a whole,2018,10.80,recovered
+Unemployment Rate,share of a whole,2019,10.90,recovered
+Unemployment Rate,share of a whole,2020,14.80,recovered
+Unemployment Rate,share of a whole,2021,12.80,recovered
+Unemployment Rate,share of a whole,2022,11.70,recovered
+Unemployment Rate,share of a whole,2023,9.10,recovered
+Unemployment Rate,share of a whole,2024,8.60,recovered
+Unemployment Rate,share of a whole,2025,10.60,recovered
+Women in the Workforce,share of a whole,2013,19.25,recovered
+Women in the Workforce,share of a whole,2016,16.71,recovered
+Women in the Workforce,share of a whole,2017,16.62,recovered
+Women in the Workforce,share of a whole,2018,17.73,recovered
+Women in the Workforce,share of a whole,2019,16.19,recovered
+Women in the Workforce,share of a whole,2020,16.55,recovered
+Women in the Workforce,share of a whole,2021,16.16,recovered
+Women in the Workforce,share of a whole,2022,16.16,recovered
+Women in the Workforce,share of a whole,2024,18.77,recovered
+Women in the Workforce,share of a whole,2025,20.29,recovered
+Physicians Density,density,2016,1.46559164429637,recovered
+Physicians Density,density,2017,0.7863,recovered
+Physicians Density,density,2018,0.7131,recovered
+Physicians Density,density,2019,0.5681,recovered
+Physicians Density,density,2020,0.5791,recovered
+Physicians Density,density,2024,0.6852,recovered
+P2.1 Economic Density (City Product / city area),density,2013,45.20,recovered
+P2.1 Economic Density (City Product / city area),density,2014,45.80,recovered
+P2.1 Economic Density (City Product / city area),density,2015,63.10,recovered
+P2.1 Economic Density (City Product / city area),density,2016,70.30,recovered
+P2.1 Economic Density (City Product / city area),density,2017,67.60,recovered
+P2.1 Economic Density (City Product / city area),density,2018,79.10,recovered
+P2.1 Economic Density (City Product / city area),density,2019,92.80,recovered
+P2.1 Economic Density (City Product / city area),density,2020,124.00,recovered
+P2.1 Economic Density (City Product / city area),density,2021,128.80,recovered
+Gross governorate product per capita current prices,per-capita,2013,33000,placeholder
+Gross governorate product per capita current prices,per-capita,2014,36000,placeholder
+Gross governorate product per capita current prices,per-capita,2015,39000,placeholder
+Gross governorate product per capita current prices,per-capita,2016,45000,placeholder
+Gross governorate product per capita current prices,per-capita,2017,52000,placeholder
+Gross governorate product per capita current prices,per-capita,2018,60000,placeholder
+Gross governorate product per capita current prices,per-capita,2019,68000,placeholder
+Gross governorate product per capita current prices,per-capita,2020,76000,placeholder
+Gross governorate product per capita current prices,per-capita,2021,85000,placeholder
