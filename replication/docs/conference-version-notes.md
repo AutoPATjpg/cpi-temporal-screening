@@ -157,3 +157,6 @@ condition states a move down it costs; the coverage bounds of the application, 1
 confidence intervals; and the provenance of the families, densities and tolerances, which come
 from a simulation calibrated on this index and would need their own calibration on another one.
 The conference states each in a sentence and keeps the numbers.
+
+**20. Space for the documentation and family tests.**
+The conference tightens the opening report inventory and research question, the original-source rung, the provisional coherence threshold and the calibration and transfer qualifications. The underlying details remain in the full paper, sections 1–2, 5.2 and 6.4–6.5. Population and density remain as context rather than inputs to the composite (section 6.5.7); that context-column detail and a repeated reference to the pre-winsorising maximum of 9.52 standard deviations moved here. The earlier masking design could only test carry because there was no documented year on the other side of the target (section 6.6). The new short passages retain the measured interior and edge errors, the strongest cross-family result, and the qualifications; the complete comparison and missingness diagnostics are in sections 6.6.1–6.6.2.

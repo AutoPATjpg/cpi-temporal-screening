@@ -22,7 +22,7 @@ Narrower runs:
 
 ```
 python3 run_all.py --engine     # engine only, about two minutes
-python3 run_all.py --analysis   # analysis only, about two minutes; reads data/ and does not simulate
+python3 run_all.py --analysis   # analysis only, a few minutes; reads data/ and does not simulate
 python3 run_all.py --long       # also the long run: the eight recovery methods, about eleven minutes
 ```
 
@@ -121,6 +121,11 @@ recomputes, so a reader can check a sentence without rerunning the engine.
 | `spread_gate.py` | the spread as a gate: coverage, median error and the gain over accepting every cell as the spread threshold moves, and what refusing cells on the spread does to the composite |
 | `spread_band.py` | the band of section 6.6 and Table 30: the seven spread bands with their cell counts, median errors and the 80 and 95 per cent band widths, then the band fitted on four fifths of the cities and checked on the fifth, which reproduces 79.9 and 94.9 per cent and prints `SPREAD BAND REPRODUCED` |
 | `recovery_methods.py` | the long run: eight recovery methods over the 8,406 interior cells of the basic-services panel, M1 to M5b, each with its coverage, median error and share within five points, and the panel rebuilt from the shipped predictions before anything is compared. About eleven minutes; run it with `run_all.py --long` |
+| `mnar_test.py` | Documentation by year, level and spread; Little's MCAR test; and the observed interior and final-year medians (section 6.6). The edge results do not estimate a panel-wide median. |
+| `families_test.py` | Relative-error comparison across families (Table 31), with zero targets excluded; normalized and raw spread checks, gap counts and the within-cap comparison. |
+
+To run just these two tests, use `python3 analysis/mnar_test.py` and `python3 analysis/families_test.py`.
+Using `OPENBLAS_NUM_THREADS=1` can avoid thread overhead in the missingness test.
 
 ### The series behind Table 10
 

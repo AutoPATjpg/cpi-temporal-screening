@@ -39,7 +39,7 @@ ANALYSIS = ['final_numbers.py', 'v10b_numbers.py', 'stress_unmeasured_rungs.py',
             'family_leakage.py', 'mnar.py', 'transfer_test.py', 'transfer_sensitivity.py',
             'global_layer.py', 'egypt_unemployment.py', 'egypt_coherence.py', 'inventory_counts.py', 'recovery_real.py',
             'reproduce_block_masking.py', 'reproduce_table2_brazil.py',
-            'brazil_winsorising.py', 'density_term.py', 'unit_split.py', 'spread_gate.py', 'spread_band.py']
+            'brazil_winsorising.py', 'density_term.py', 'unit_split.py', 'spread_gate.py', 'spread_band.py', 'mnar_test.py', 'families_test.py']
 # The long run: the eight recovery methods over the 8,406 interior cells, M4 by iterative imputation.
 # Left out of the default run because it takes about eleven minutes; `--long` runs it.
 LONG = ['recovery_methods.py']
