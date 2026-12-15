@@ -37,7 +37,35 @@ COMPARE = [('mnar_table.json', 'data/mnar.json', 'Table 22 and its bounds check'
 ANALYSIS = ['final_numbers.py', 'v10b_numbers.py', 'stress_unmeasured_rungs.py', 'bias_sensitivity.py',
             'family_leakage.py', 'mnar.py', 'transfer_test.py', 'transfer_sensitivity.py',
             'global_layer.py', 'egypt_unemployment.py', 'egypt_coherence.py', 'inventory_counts.py', 'recovery_real.py',
-            'reproduce_block_masking.py']
+            'reproduce_block_masking.py', 'reproduce_table2_brazil.py',
+            'brazil_winsorising.py']
+
+
+def panel_sizes():
+    """The three panel counts the paper adds up, and the printed total of about 5,800 units."""
+    import openpyxl
+
+    def book(name):
+        return openpyxl.load_workbook(os.path.join(ROOT, 'data', name), read_only=True)
+
+    wb = book('brazil_municipal_panel_2010_2022.xlsx')
+    br = sum(1 for _ in wb['panel'].iter_rows(min_row=2, values_only=True))
+    wb = book('UNHabitat_global_city_panel_1990_2019.xlsx')
+    cities = set()
+    for r in wb['Panel_long'].iter_rows(min_row=2, values_only=True):
+        if r[1]:
+            cities.add((r[0], r[1]))
+    gl = len(cities)
+    wb = book('egypt_panel_27x11.xlsx')
+    eg = sum(1 for _ in wb['Wide_27x11'].iter_rows(min_row=2, values_only=True))
+
+    total = br + gl + eg
+    print('\npanel sizes')
+    print('  %s Brazilian municipalities, %d global cities, %d Egyptian governorates'
+          % (format(br, ','), gl, eg))
+    print('  units across the panels: %s + %d + %d = %s, printed about 5,800  %s'
+          % (format(br, ','), gl, eg, format(total, ','), 'MATCH' if total == 5800 else 'DIFF'))
+    return 0 if total == 5800 else 1
 
 
 def run(script, cwd):
@@ -77,6 +105,7 @@ def main():
             print('      ' + l[:150])
         if rc != 0:
             fails += 1
+    fails += panel_sizes()
     print('\n%s' % ('ALL RUNS COMPLETED, no mismatch' if fails == 0 else '%d problem(s)' % fails))
     return 0 if fails == 0 else 1
 

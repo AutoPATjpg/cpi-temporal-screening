@@ -14,7 +14,9 @@ python3 run_all.py
 
 About three minutes on one core. It runs the engine in `sim/`, compares three of the
 regenerated outputs with the copies shipped in `data/`, then runs the analysis scripts and
-prints the numbers the paper reports beside the values they recompute.
+prints the numbers the paper reports beside the values they recompute. It closes by summing
+the three panel counts, 5,570 Brazilian municipalities, 203 global cities and 27 Egyptian
+governorates, against the paper's 5,800 units.
 
 Narrower runs:
 
@@ -57,6 +59,7 @@ run_all.py  the single entry point
 | `global_layer.json` | the global layer comparison |
 | `egypt_unemployment.json` | the Egyptian unemployment series and its treatment |
 | `alexandria_block_masking_series.csv` | the nine Alexandria series behind Table 10, one row per documented year with a `source` column, 107 values in all. Derived from `Master_sheet_v662h.xlsx`, sheet `Master` (see "The series behind Table 10" below). Every row is marked `workbook:Master` |
+| `brazil_municipal_panel_2010_2022.xlsx` | the Brazilian municipal panel behind Table 2's Brazil column and section 3: 5,570 municipalities, eight indicators, 2010 and 2022. Sheets `panel` (the values), `counts` (coverage per indicator and year), `provenance` (every indicator-year traced to its SIDRA table, variable, category and API URL), `definitions` (the definition of each indicator in each year, including the two breaks the paper notes), `printed_values` (the eleven figures the script checks) and `readme` |
 
 ### sim/
 
@@ -101,6 +104,8 @@ recomputes, so a reader can check a sentence without rerunning the engine.
 | `inventory_counts.py` | the counts of section 2: thirty reports, eight countries, sixteen Saudi and fourteen international, none stating a rule, two measuring what a substitution did, from the inventory workbook |
 | `recovery_real.py` | the real-data recovery test, every block against the workbook |
 | `reproduce_block_masking.py` | Table 10: block masking at a three- and five-year gap, the seven figures of each row against the printed ones, and the three family medians of section 4 (12.8, 18.7, 45.4), from `data/alexandria_block_masking_series.csv`, or from the master workbook itself with `--master`, which also writes that file with `--dump-series` |
+| `reproduce_table2_brazil.py` | Table 2's Brazil column and the figures of section 3 that come from the same panel: eleven values, alpha, the first component, the drop-one minimum, the cross-year correlation, the panel counts and the median rank movement, each against `printed_values` at its printed precision; exits non-zero on any mismatch |
+| `brazil_winsorising.py` | the winsorising figures of section 3, the standardised maximum 9.52, the clipped maximum 2.89 and the rank correlation 0.997, and the dispersion figures of section 6.5.3 that come from the same composite: standard deviation, interquartile range and skewness in each year, the second and third largest municipalities and the count above three, with the 2010 panel printed beside the 2022 figures |
 
 ### The series behind Table 10
 
@@ -120,6 +125,21 @@ holder of the workbook can check every value behind Table 10 with one flag.
 
 The figures do not depend on any reconstructed value: all fourteen printed figures of
 Table 10 reproduce from the workbook and from the shipped series alike.
+
+### The Brazilian panel behind Table 2
+
+Table 2's Brazil column and the Brazil figures of section 3 come from
+`data/brazil_municipal_panel_2010_2022.xlsx`: 5,570 municipalities, eight indicators, the
+2010 and 2022 censuses, joined on the municipality code. Its `provenance` sheet traces every
+indicator-year to the SIDRA table, variable, category and API URL it was read from, and its
+`definitions` sheet records the definition used in each year. Two of those definitions
+change between the censuses, income from household to individual and the sanitation and
+bathroom shares from households to persons; the paper's Table 1 note says so.
+
+`python3 analysis/reproduce_table2_brazil.py` recomputes the eleven figures the paper
+prints from that column and compares each with `printed_values` at its printed precision,
+exiting non-zero if any differs. `python3 analysis/brazil_winsorising.py` recomputes the
+three winsorising figures of section 3.
 
 ## What the engine reproduces exactly
 
