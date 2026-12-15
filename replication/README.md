@@ -35,8 +35,13 @@ downloaded and nothing is written outside the package.
 data/       the inputs the paper reads and the stored outputs it quotes
 sim/        the simulation engine and its seeds
 analysis/   the scripts that turn data/ into the paper's printed values
+docs/       conference-version-notes.md, what the ten-page version leaves out
 run_all.py  the single entry point
 ```
+
+`docs/conference-version-notes.md` lists every passage that is in the full paper but not in
+the ten-page conference version, with its content and where to find it, so a reader of the
+short version can reach the whole.
 
 ### data/
 
