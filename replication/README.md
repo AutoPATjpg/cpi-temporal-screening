@@ -46,6 +46,7 @@ run_all.py  the single entry point
 | `UNHabitat_CPI_global_base_2016.xlsx` | the 2016 global CPI base used for the cross-city comparison |
 | `UNHabitat_global_city_panel_1990_2019.xlsx` | the city panel behind the transfer tests |
 | `egypt_series_62.xlsx` | the Egyptian series for the 62 indicators |
+| `egypt_panel_27x11.xlsx` | the 27-governorate, eleven-indicator Egyptian panel behind the Egypt column of Table 2: `Wide_27x11` the panel with a value and a year per indicator, `Long_all_values` every value with its source, page and match flag, `Notes` the reconstruction, including the three proxy or derived values |
 | `recovery_test_real_data.xlsx` | the real-data recovery test: bounded and unbounded shares, correlations |
 | `CPI_reports_inventory_full_2026-12-14-5ebc51fb.xlsx` | the report inventory behind the documentation counts |
 | `mnar.json` | Table 22 and its bounds check |
@@ -95,6 +96,7 @@ recomputes, so a reader can check a sentence without rerunning the engine.
 | `transfer_test.py`, `transfer_sensitivity.py` | the transfer tests and their sensitivity |
 | `global_layer.py` | the global layer comparison |
 | `egypt_unemployment.py` | the Egyptian unemployment treatment |
+| `egypt_coherence.py` | the Egypt column of Table 2: mean pairwise r, alpha and the first-component share in both configurations, from `data/egypt_panel_27x11.xlsx` |
 | `recovery_real.py` | the real-data recovery test, every block against the workbook |
 
 ## What the engine reproduces exactly
