@@ -1,82 +1,100 @@
 # What the ten-page conference version leaves out
 
-The conference paper is limited to ten pages. Everything removed from it to hold that limit
-is still in the full paper, and this file lists each passage with its content and where to
-find it, so a reader of the short version can reach the whole. Nothing here is new: every
-quotation below is a sentence of the full paper.
+The conference paper has ten pages. Some material that belongs to the argument did not fit and
+stands in the full paper instead. This file lists that material in the package's own words: the
+values it reports, what it establishes, and the section or table of the full paper where the
+argument is made. It paraphrases throughout; the paper's own phrasing is in the paper.
 
-**1. The seven per-indicator correlations.**
-Cut for the ten-page limit; kept in the full paper, section 6.6, in the paragraph on what
-decides the error: "Ranked inside each indicator, the correlation between the absolute error
-and the value is -0.473 over the five bounded shares, 27,815 cells, and +0.567 over the two
-unbounded indicators, 11,130 cells; indicator by indicator it is -0.78 for literacy, -0.84
-for the bathroom, -0.34 for mains water and -0.42 for participation, against +0.02 for
-sanitation, which sits far from its ceiling almost everywhere, +0.75 for density and +0.39
-for income. Population carries no material relationship, +0.032 over all eight indicators
-and -0.02 over the rows of the Brazilian test, so the failure is not a small-city problem."
-The conference keeps the pooled -0.473 and +0.567 and the sentence they support.
+**1. The indicator-level correlations.**
+Full paper, section 6.6. How the absolute error of a carried value moves with the value itself,
+ranked inside each indicator. Pooled, the correlation is -0.473 across the five bounded shares,
+on 27,815 cells, and +0.567 across the two unbounded indicators, on 11,130 cells. Per
+indicator:
 
-**2. The declared error budget recommendation.**
-Cut for the ten-page limit as future work rather than a result; kept in the full paper,
-section 6.3, after Table 20: "One step this paper recommends and does not take is a declared
-error budget per dimension, set before a run and carried to the composite, so that the
-tolerance is chosen against a budget rather than read off the family after the fact."
+| indicator | correlation |
+| --- | --- |
+| literacy | -0.78 |
+| exclusive bathroom | -0.84 |
+| mains water | -0.34 |
+| labour-force participation | -0.42 |
+| sanitation | +0.02 |
+| density | +0.75 |
+| income | +0.39 |
 
-**3. The opening topic sentence.**
-Cut for the ten-page limit; the same sentence opens the full paper, section 1: "This paper
-begins with behaviour rather than with a case."
+Population shows no material relationship: +0.032 across all eight indicators, and -0.02 across
+the Brazilian rows. The conference keeps the two pooled figures and the argument they support.
 
-**4. The section 2 topic sentence.**
-Cut for the ten-page limit; the same framing is the title and the opening of the full paper,
-section 3: "The experiment: a city whose values are known in full", and the section says the
-experiment is built on a city whose values are known in full.
+**2. A declared error budget per dimension.**
+Full paper, section 6.3, after Table 20. The paper suggests fixing a budget for error in each
+dimension in advance of a run, passing it up to the composite, and choosing the tolerance to fit
+that budget rather than deriving it from the family after the fact. It is future work; the paper
+does not carry it out.
 
-**5. The section 3 topic sentence.**
-Cut for the ten-page limit; the claim it introduces, that each choice is priced on both the
-calibrated simulation and the real series, is made in the full paper in sections 4.6 and 6.6,
-where the two bases are reported side by side.
+**3. The opening framing.**
+Full paper, section 1. The conference opened with a sentence placing observed indicator
+behaviour before any single case. The full paper opens the same way.
 
-**6. The restatement of the inversion of the cap in section 5.**
-Cut as duplication, because section 4 states it; the full paper states it in section 4.3 and
-in Table 17, section 4.10: "Inverted. At a five-year gap the family tolerance accepts 37.5
-per cent of the masked points at a median error of 27.0 per cent of the value, while the
-points it refuses carry 12.8 per cent; the general rule covers all points at 16.7". The
-conference keeps the finding in section 4 and refers back to it.
+**4. The section 2 framing.**
+Full paper, section 3, whose title and opening carry it. The conference's section 2 opened by
+naming the experiment as a city with complete values. That framing is the subject of the full
+paper's third section.
 
-**7. The counts of the three environments in section 4.**
-Cut for the ten-page limit, because the counts appear in the abstract and in section 3.1; the
-full paper carries them in section 6.5: Brazil, 5,570 municipalities (6.5.3); Egypt, 27
-governorates (6.5.4); and the global layer, where "203 cities carry at least ten of the
-eleven indicators in two or more years, which gives 1,831 city-indicator pairs" (6.5.5).
+**5. The section 3 framing.**
+Full paper, sections 4.6 and 6.6. The conference's section 3 opened with a sentence saying each
+choice is priced on the calibrated simulation and on the real series at once. The full paper
+reports the two bases side by side in those two sections.
 
-**8. The characterisation of Egypt as the most like a real assessment.**
-Cut for the ten-page limit; the full paper makes the same point in sections 6.5.4 and 6.5.6,
-where Egypt is the thinnest panel and the one closest to a real assessment, and the
-conference now says only that it is the thinnest.
+**6. The inversion of the cap, restated in section 5.**
+Full paper, section 4.3, and Table 17 in section 4.10. With five years masked, the family tolerance passes
+37.5 per cent of the points, and their median error reaches 27.0 per cent of the hidden value; the
+points it rejects carry 12.8 per cent. The general rule admits every point, at 16.7 per cent. The conference's section 5 repeated this finding and now refers back to section 4, where
+it is stated.
 
-**9. The clause on why no standardised score meets a ceiling.**
-Cut for the ten-page limit; the full paper, section 6.1, states both scales and the reason:
-"The composite is on the 0 to 100 scale of the printed standardisation rule, and a dimension
-left with no scored indicator is dropped rather than entering as zero, so the mean runs over
-the dimensions that remain; the temporal panels of section 6.5 are the exception, compared on
-standardised scores, each indicator divided by its own standard deviation across the units."
+**7. The counts of the three environments.**
+Full paper, section 6.5. Brazil, 5,570 municipalities (6.5.3); Egypt, 27 governorates (6.5.4);
+the global layer (6.5.5), where a city enters if it carries ten or more of eleven indicators in
+at least two years, giving 1,831 city-indicator pairs. The conference's section 4 no longer
+repeats the counts, because the abstract and section 3.1 give them.
 
-**10. The clause that the cells outnumber the series.**
-Cut for the ten-page limit; the full paper, section 6.6, states it with the counts: "The
-cells outnumber the 5,397 series because every documented year of every series is masked in
-turn: 6,499 cells at a gap of two to five years give a median error of 2.68 points by
-interpolation against 3.10 by carrying the nearer value, 1,414 cells at six to ten give 3.22
-against 4.40, and 122 cells at eleven to fifteen give 2.09 against 3.00."
+**8. Egypt as the panel closest to a real assessment.**
+Full paper, sections 6.5.4 and 6.5.6. The full paper treats Egypt as the thinnest panel and the
+one nearest a real assessment. The conference now calls it only the thinnest.
 
-**11. The scale in the bias sentence.**
-Cut for the ten-page limit, because section 3 now states the 0 to 100 scale once; the full
-paper, section 6.3, gives the bias in points with its dispersion: "With the shift drawn at a
-mean of 4 points and a standard deviation of 2, a definitional substitute at 30 per cent of
-the indicators costs 1.01 points in the composite against 1.81 for leaving the cells empty
-and 0.33 for a temporal substitute; at a mean of 12 and a standard deviation of 8 it costs
-2.96 against the same 1.81 and 0.33 (Table 21)." 
+**9. Why a standardised score never meets a ceiling.**
+Full paper, section 6.1. Two scales are in play and the paper separates them there. The index
+composite runs from 0 to 100 under the printed standardisation rule. Where a dimension ends up
+with nothing scored it drops out of the average rather than counting as a zero, so the average
+covers the dimensions that still hold a value. The temporal panels of section 6.5 work instead
+on standardised scores, scaling each indicator by the spread of its own values across the units
+being compared. That is why Brazil's largest score, 9.52, is not capped at 100. The conference
+states the two scales and stops there.
 
-**12. The words "national or city" in the scope sentence.**
-Cut for the ten-page limit; the full paper, section 6.4, carries them: the rules "apply to a
-composite built by averaging standardised sub-indicators on a bounded scale, screened across
-units of one kind over the years a national or city statistical system publishes".
+**10. Why the cells outnumber the series.**
+Full paper, section 6.6. The paper masks each documented year of each series in turn, so the 5,397
+series yield these cells and medians:
+
+| gap band | cells | interpolation | carrying |
+| --- | --- | --- | --- |
+| 2 to 5 years | 6,499 | 2.68 | 3.10 |
+| 6 to 10 years | 1,414 | 3.22 | 4.40 |
+| 11 to 15 years | 122 | 2.09 | 3.00 |
+
+The conference gives the counts and the pairs, and leaves the explanation of where they come
+from to the full paper.
+
+**11. The unit of the bias figures.**
+Full paper, section 6.3, and Table 21. Points of the composite, for a definitional substitute,
+against the two alternatives:
+
+| bias mean / s.d. | definitional | empty | temporal |
+| --- | --- | --- | --- |
+| 4 / 2 | 1.01 | 1.81 | 0.33 |
+| 12 / 8 | 2.96 | 1.81 | 0.33 |
+
+The conference states the 0 to 100 scale once, in section 3, and leaves the dispersion here.
+
+**12. The kind of statistical system, in the scope sentence.**
+Full paper, section 6.4. The conference's scope sentence no longer says which statistical
+system publishes the years a panel runs over. The full paper keeps the qualification there,
+holding the rules for a composite screened over the years such a system publishes, whether
+national or city.

@@ -39,9 +39,10 @@ docs/       conference-version-notes.md, what the ten-page version leaves out
 run_all.py  the single entry point
 ```
 
-`docs/conference-version-notes.md` lists every passage that is in the full paper but not in
-the ten-page conference version, with its content and where to find it, so a reader of the
-short version can reach the whole.
+`docs/conference-version-notes.md` lists the material that is in the full paper but not in the
+ten-page conference version: the values it reports, what it establishes, and the section or
+table where the full paper makes the argument. It paraphrases, so the file carries no text of
+the paper itself.
 
 ### data/
 
