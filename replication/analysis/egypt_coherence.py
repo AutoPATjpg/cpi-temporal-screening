@@ -20,12 +20,15 @@ the total.
 """
 import os
 import numpy as np, pandas as pd
+from scipy.stats import spearmanr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data/egypt_panel_27x11.xlsx')
 SIX = ['P3.1', 'P3.2', 'QOL1.4', 'QOL2.1', 'ESI3.1', 'ESI3.3']
 CONST = 'P1.2'
 PUBLISHED = {'earliest': (-0.04, -0.302, 40.2), 'latest': (0.07, 0.305, 46.4)}
+PUBLISHED_LOO = 0.801      # Table 2, Egypt column, leave-one-out rho (min), earlier configuration
+PUBLISHED_STABILITY = 0.461  # Table 2, Egypt column, rank stability between the two configurations
 TOL = {'rbar': 0.002, 'alpha': 0.002, 'pc1': 0.1}
 
 
@@ -49,7 +52,11 @@ def stats(X):
     rbar = (R.sum() - k) / (k * (k - 1))
     alpha = k * rbar / (1 + (k - 1) * rbar)
     ev = np.sort(np.linalg.eigvalsh(R))[::-1]
-    return dict(n=len(X), k=k, rbar=float(rbar), alpha=float(alpha), pc1=float(100 * ev[0] / k))
+    Z = (X - X.mean()) / X.std(ddof=1)
+    comp = Z.mean(axis=1)
+    loo = [spearmanr(comp, Z.drop(columns=[c]).mean(axis=1)).correlation for c in Z.columns]
+    return dict(n=len(X), k=k, rbar=float(rbar), alpha=float(alpha), pc1=float(100 * ev[0] / k),
+                loo_min=float(min(loo)), comp=comp)
 
 
 def main():
@@ -67,6 +74,16 @@ def main():
               'PC1 %.2f (paper %.1f)  %s'
               % (which, s['n'], s['k'], s['rbar'], pr, s['alpha'], pa, s['pc1'], pp,
                  'ok' if ok else 'MISMATCH'))
+    early, late = stats(matrix(d, SIX, 'earliest')), stats(matrix(d, SIX, 'latest'))
+    ok_loo = abs(early['loo_min'] - PUBLISHED_LOO) <= TOL['alpha']
+    print('  leave-one-out rho (min), earlier configuration %.3f (paper %.3f)  %s'
+          % (early['loo_min'], PUBLISHED_LOO, 'ok' if ok_loo else 'MISMATCH'))
+    common = early['comp'].index.intersection(late['comp'].index)
+    stab = float(spearmanr(early['comp'][common], late['comp'][common]).correlation)
+    ok_stab = abs(stab - PUBLISHED_STABILITY) <= TOL['alpha']
+    print('  rank stability between the two configurations %.3f (paper %.3f)  %s'
+          % (stab, PUBLISHED_STABILITY, 'ok' if ok_stab else 'MISMATCH'))
+    fails += (0 if ok_loo else 1) + (0 if ok_stab else 1)
     s7 = stats(matrix(d, SIX + [CONST], 'latest'))
     print('  later configuration with old-age dependency added back: k=%d alpha %+.4f, '
           'which does not reproduce the published 0.305' % (s7['k'], s7['alpha']))

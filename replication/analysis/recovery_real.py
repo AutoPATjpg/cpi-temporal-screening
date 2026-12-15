@@ -174,14 +174,15 @@ def main():
         out = {}
         for r in un[test]:
             g = r['gap']
-            b = '2-5' if g <= 5 else '6-10' if g <= 10 else '11-15' if g <= 15 else '16-20' if g <= 20 else '21+'
+            b = ('1' if g <= 1 else '2-5' if g <= 5 else '6-10' if g <= 10 else
+                 '11-15' if g <= 15 else '16-20' if g <= 20 else '21+')
             out.setdefault(b, []).append(r['abs_err'])
         return out
     print('\n  by gap (years): n, median |error|, share within five points')
     for t in ('interior interpolation', 'interior carry-forward', 'last-year carry-forward',
               'last-year linear extrapolation'):
         print('  %s' % t)
-        for b in ('2-5', '6-10', '11-15', '16-20', '21+'):
+        for b in ('1', '2-5', '6-10', '11-15', '16-20', '21+'):
             v = binned(t).get(b)
             if v:
                 print('    %-6s n=%5d median=%6.2f w/in 5=%.3f' % (b, len(v), st.median(v), within(v, 5)))

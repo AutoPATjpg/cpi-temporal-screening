@@ -96,7 +96,8 @@ recomputes, so a reader can check a sentence without rerunning the engine.
 | `transfer_test.py`, `transfer_sensitivity.py` | the transfer tests and their sensitivity |
 | `global_layer.py` | the global layer comparison |
 | `egypt_unemployment.py` | the Egyptian unemployment treatment |
-| `egypt_coherence.py` | the Egypt column of Table 2: mean pairwise r, alpha and the first-component share in both configurations, from `data/egypt_panel_27x11.xlsx` |
+| `egypt_coherence.py` | the Egypt column of Table 2 in full: mean pairwise r, alpha, the first-component share, the leave-one-out minimum and the rank stability, from `data/egypt_panel_27x11.xlsx` |
+| `inventory_counts.py` | the counts of section 2: thirty reports, eight countries, sixteen Saudi and fourteen international, none stating a rule, two measuring what a substitution did, from the inventory workbook |
 | `recovery_real.py` | the real-data recovery test, every block against the workbook |
 
 ## What the engine reproduces exactly

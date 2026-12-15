@@ -1,6 +1,15 @@
 # -*- coding: utf-8 -*-
 """Final v10 numbers on the calc agent's final file (flags = acceptance record, verified)."""
 import openpyxl, collections, re, statistics as st, json
+from decimal import Decimal, ROUND_HALF_UP
+def r1(values):
+    """Mean of the cells, rounded half up in decimal arithmetic: the workbook's own convention.
+
+    The plain float mean of a set that lands on .05 comes out just under it (56.45 is
+    56.44999999999999), which is why this averages in Decimal rather than in binary.
+    """
+    s = sum(Decimal(str(v)) for v in values)
+    return float((s / Decimal(len(values))).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
 WB='data/CPI_Alexandria_2014_2024_final_FINAL-f3699cd4.xlsx'
 V5='data/CPI_62_V2_Ladder_v5-1ee71d2f.xlsx'
 DIMS=['P','ID','QOL','ESI','ES','UGL']
@@ -40,7 +49,17 @@ for y in ('2014','2024'):
     bmax=sum((sum(dm.get(k,[0]))+100*(n_dim[k]-len(dm.get(k,[]))))/n_dim[k] for k in DIMS)/6
     tols=[v['tol'] for v in d.values() if v['tol'] is not None and v['cat'] in ('scored','refused','cap','nobench')]
     serr=[num(d[c]['row'][15]) for c in sc if num(d[c]['row'][15]) is not None]
-    res[y]=dict(cats=dict(cats),scored=len(sc),dims={k:round(dv[k],1) for k in DIMS},composite=round(comp,2),
+    # cells whose gap exceeds the declared maximum lag of their indicator, and how many of
+    # those sit inside the ten years the recovery test measured
+    beyond=[c for c,v in d.items() if v['gap'] is not None and cap.get(c) is not None
+            and v['gap']>cap[c]]
+    beyond_in=[c for c in beyond if d[c]['gap']<=10 and d[c]['cat']!='removed']
+    # removals split by the reason the workbook gives
+    rule1=[c for c,v in d.items() if v['cat']=='removed' and 'proxy' not in str(v['row'][19] or '')]
+    proxy=[c for c,v in d.items() if v['cat']=='removed' and 'proxy' in str(v['row'][19] or '')]
+    res[y]=dict(cats=dict(cats), beyond_lag=len(beyond), beyond_lag_inside_ten=len(beyond_in),
+                removed_rule1=len(rule1), removed_proxy=len(proxy),
+                removed_rule1_codes=sorted(rule1),scored=len(sc),dims={k:r1(dm[k]) for k in DIMS},composite=round(comp,2),
         bmin=round(bmin,1),bmax=round(bmax,1),tol_n=len(tols),tol_med=round(st.median([t for t in tols if t>0]),1),
         tol_min=min([t for t in tols if t>0]),tol_max=max(tols),distinct=len(set(tols)),zeros=sum(1 for t in tols if t==0),
         serr=round(st.median(serr),2),codes=sorted(sc))
@@ -94,3 +113,14 @@ for r in rows:
 res['flag_exceptions']=chk
 json.dump(res,open('/tmp/final_numbers.json','w'),ensure_ascii=False,indent=1,default=str)
 print(json.dumps(res,ensure_ascii=False,indent=1,default=str))
+print('\nTable 4 and section 6.1, from the workbook itself')
+for y in ('2014','2024'):
+    print('  %s  beyond the declared lag %d, of them inside ten years %d | removed %d by rule 1 '
+          'and %d as proxies' % (y, res[y]['beyond_lag'], res[y]['beyond_lag_inside_ten'],
+                                  res[y]['removed_rule1'], res[y]['removed_proxy']))
+print('  published: 9 and 15 beyond the lag, 6 and 13 inside ten years, 5 removed by rule 1 and 2 as proxies')
+ok = (res['2014']['beyond_lag'], res['2024']['beyond_lag']) == (9, 15) and \
+     (res['2014']['beyond_lag_inside_ten'], res['2024']['beyond_lag_inside_ten']) == (6, 13) and \
+     res['2014']['removed_rule1'] == res['2024']['removed_rule1'] == 5 and \
+     res['2014']['removed_proxy'] == res['2024']['removed_proxy'] == 2
+print('\n%s' % ('TABLE 4 COUNTS REPRODUCED' if ok else 'MISMATCH'))

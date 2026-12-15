@@ -36,7 +36,7 @@ COMPARE = [('mnar_table.json', 'data/mnar.json', 'Table 22 and its bounds check'
            ('bias_sensitivity.json', 'data/bias_sensitivity.json', 'Table 21')]
 ANALYSIS = ['final_numbers.py', 'v10b_numbers.py', 'stress_unmeasured_rungs.py', 'bias_sensitivity.py',
             'family_leakage.py', 'mnar.py', 'transfer_test.py', 'transfer_sensitivity.py',
-            'global_layer.py', 'egypt_unemployment.py', 'egypt_coherence.py', 'recovery_real.py']
+            'global_layer.py', 'egypt_unemployment.py', 'egypt_coherence.py', 'inventory_counts.py', 'recovery_real.py']
 
 
 def run(script, cwd):
