@@ -144,7 +144,12 @@ def main():
     un = {}
     for r in rows(wb, 'UN_raw'):
         un.setdefault(r['test'], []).append(r)
-    print('\nGlobal panel, 203 cities and 11 indicators')
+    un_cities = {(r['country'], r['city']) for r in rows(wb, 'UN_raw')}
+    un_ind = {r['indicator'] for r in rows(wb, 'UN_raw')}
+    un_series = {(r['country'], r['city'], r['indicator']) for r in rows(wb, 'UN_raw')}
+    print('\nGlobal arm, the UN-Habitat basic-services file: %d cities, %d service indicators, '
+          '%d city-indicator series' % (len(un_cities), len(un_ind), len(un_series)))
+    print('  (the coherence panel of 203 cities and 11 indicators is a subset of this file)')
     ushipped = {r['test']: r for r in rows(wb, 'UN_summary')}
     for t, v in un.items():
         ae = [x['abs_err'] for x in v]
