@@ -101,7 +101,7 @@ recomputes, so a reader can check a sentence without rerunning the engine.
 
 | script | what it checks |
 | --- | --- |
-| `final_numbers.py` | the headline counts, composites and dimension levels from the final workbook |
+| `final_numbers.py` | the headline counts, composites, dimension levels and number of scored indicators per dimension from the final workbook |
 | `v10b_numbers.py` | the same over the cells the paper prints, with the composition effects |
 | `stress_unmeasured_rungs.py` | what the composite does when unmeasured cells are dropped or carried |
 | `bias_sensitivity.py` | Table 21 against `data/bias_sensitivity.json` |

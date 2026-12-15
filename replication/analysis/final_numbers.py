@@ -73,6 +73,9 @@ def comp_of(y,codes):
     return round(sum(dv.values())/len(dv),1)
 gaps={}
 for r in rows: gaps.setdefault(str(r[0]).strip(),{})[str(r[4])]=r[8]
+for y in ('2014', '2024'):
+    counts = collections.Counter(dim(c) for c in res[y]['codes'])
+    res[y]['scored_by_dimension'] = {k:counts[k] for k in DIMS}
 res['both']=dict(n=len(both),codes=both,y2014=comp_of('2014',both),y2024=comp_of('2024',both),
                  samegap=sum(1 for c in both if gaps[c].get('2014')==gaps[c].get('2024')))
 def cls(t):
@@ -113,7 +116,7 @@ for r in rows:
 res['flag_exceptions']=chk
 json.dump(res,open('/tmp/final_numbers.json','w'),ensure_ascii=False,indent=1,default=str)
 print(json.dumps(res,ensure_ascii=False,indent=1,default=str))
-print('\nTable 4 and section 6.1, from the workbook itself')
+print('\nConference Table 5 and full paper section 6.1, from the workbook itself')
 for y in ('2014','2024'):
     print('  %s  beyond the declared lag %d, of them inside ten years %d | removed %d by rule 1 '
           'and %d as proxies' % (y, res[y]['beyond_lag'], res[y]['beyond_lag_inside_ten'],
@@ -123,4 +126,9 @@ ok = (res['2014']['beyond_lag'], res['2024']['beyond_lag']) == (9, 15) and \
      (res['2014']['beyond_lag_inside_ten'], res['2024']['beyond_lag_inside_ten']) == (6, 13) and \
      res['2014']['removed_rule1'] == res['2024']['removed_rule1'] == 5 and \
      res['2014']['removed_proxy'] == res['2024']['removed_proxy'] == 2
-print('\n%s' % ('TABLE 4 COUNTS REPRODUCED' if ok else 'MISMATCH'))
+for y, expected in (('2014', [5,8,3,3,2,1]), ('2024', [4,4,4,3,4,4])):
+    found = list(res[y]['scored_by_dimension'].values())
+    print('  %s: %s (total %d)' % (y, dict(zip(DIMS, found)), sum(found)))
+    ok = ok and found == expected and sum(found) == res[y]['scored']
+print('\n%s' % ('TABLE 5 COUNTS REPRODUCED' if ok else 'MISMATCH'))
+raise SystemExit(0 if ok else 1)
