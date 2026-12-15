@@ -56,7 +56,7 @@ run_all.py  the single entry point
 | `transfer_test.json`, `transfer_sensitivity.json` | the transfer tests of section 5 |
 | `global_layer.json` | the global layer comparison |
 | `egypt_unemployment.json` | the Egyptian unemployment series and its treatment |
-| `recovered_series_fixture.csv` | the nine Alexandria series behind Table 10, one row per documented year with a `source` column. Fifteen of its values are **reconstructed, not read from the source workbook**: infant mortality 2005 and 2006, neonatal mortality 2014, 2016, 2017 and 2018, and the nine gross-governorate-product-per-capita values, 2013 to 2021. They are marked `placeholder`. See "The series fixture behind Table 10" below |
+| `alexandria_block_masking_series.csv` | the nine Alexandria series behind Table 10, one row per documented year with a `source` column, 107 values in all. Derived from `Master_sheet_v662h.xlsx`, sheet `Master` (see "The series behind Table 10" below). Every row is marked `workbook:Master` |
 
 ### sim/
 
@@ -100,29 +100,26 @@ recomputes, so a reader can check a sentence without rerunning the engine.
 | `egypt_coherence.py` | the Egypt column of Table 2 in full: mean pairwise r, alpha, the first-component share, the leave-one-out minimum and the rank stability, from `data/egypt_panel_27x11.xlsx` |
 | `inventory_counts.py` | the counts of section 2: thirty reports, eight countries, sixteen Saudi and fourteen international, none stating a rule, two measuring what a substitution did, from the inventory workbook |
 | `recovery_real.py` | the real-data recovery test, every block against the workbook |
-| `reproduce_block_masking.py` | Table 10: block masking at a three- and five-year gap, the seven figures of each row against the printed ones, and the three family medians of section 4 (12.8, 18.7, 45.4), from `data/recovered_series_fixture.csv`, or from the master workbook with `--master` |
+| `reproduce_block_masking.py` | Table 10: block masking at a three- and five-year gap, the seven figures of each row against the printed ones, and the three family medians of section 4 (12.8, 18.7, 45.4), from `data/alexandria_block_masking_series.csv`, or from the master workbook itself with `--master`, which also writes that file with `--dump-series` |
 
-### The series fixture behind Table 10
+### The series behind Table 10
 
-Table 10 needs nine Alexandria series with their documented years. Eight are read from the
-run's own printed output; the ninth is not printed anywhere, so the fixture carries
-placeholder values for it. Fifteen values in `data/recovered_series_fixture.csv` are
-reconstructed rather than read from the source workbook, and the `source` column marks
-each one: infant mortality 2005 and 2006, neonatal mortality 2014, 2016, 2017 and 2018,
-and the nine gross-governorate-product-per-capita values, 2013 to 2021. They are not the
-workbook's values.
+Table 10 needs nine Alexandria series with their documented years, 107 values in all. They
+are read from `Master_sheet_v662h.xlsx`, sheet `Master` (149,137 rows), the Alexandria
+indicator database: rows at city, governorate or modelled-city level whose place names
+Alexandria, for the nine indicators of the design, taking the indicator, year, value and
+unit columns, with the unit scaled for counts of persons and duplicate values within a year
+collapsed by median, which is what the run did. The workbook is not shipped; it is the
+project's master database.
 
-The point counts, the coverage shares, the refused set and the error on the refused points
-do not depend on them: 63 and 48 points, 95.2 and 37.5 per cent, three and thirty refused,
-19.2 and 12.8 per cent. The medians that run over accepted points do depend on them. The
-family rule error at a five-year gap, 27.0, holds as long as both per-capita points carry
-an error above 27.2 per cent, which is what the placeholders assume; the series is a
-nominal product in current prices whose single-year carry error is already 24.1 per cent.
+`data/alexandria_block_masking_series.csv` is those nine series as the run read them, one
+row per documented year with the `source` column marked `workbook:Master`.
+`python3 analysis/reproduce_block_masking.py --master <workbook> --dump-series <file>`
+rewrites it from the workbook, and the rewrite is identical to the shipped file, so a
+holder of the workbook can check every value behind Table 10 with one flag.
 
-`python3 analysis/reproduce_block_masking.py --master <workbook>` replaces the fixture
-with sheet `Master` of the Alexandria indicator database and reprints the same fourteen
-figures from the real values, so the fixture can be retired without touching anything
-else.
+The figures do not depend on any reconstructed value: all fourteen printed figures of
+Table 10 reproduce from the workbook and from the shipped series alike.
 
 ## What the engine reproduces exactly
 

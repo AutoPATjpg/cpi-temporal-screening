@@ -7,9 +7,9 @@ PROVENANCE
 This is the design and the code of the run of 13 December 2026 that produced Table 10,
 recovered from that run's own record. Input: the Alexandria indicator database, sheet
 'Master', 149,137 rows. Nothing in the design has been changed; the printed values are
-hard-coded only so the recomputation can be read beside them. The workbook is not
-shipped; data/recovered_series_fixture.csv stands in for it, and --master takes the
-workbook itself.
+hard-coded only so the recomputation can be read beside them. The workbook is not shipped; data/alexandria_block_masking_series.csv holds the nine
+series as the run read them, --dump-series writes that file from the workbook, and
+--master takes the workbook itself.
 
 THE DESIGN (as run)
   SPEC maps nine Alexandria series to a computation family. A series is the set of
@@ -31,12 +31,12 @@ THE DESIGN (as run)
 USAGE
   python3 reproduce_block_masking.py --master /path/Master_sheet_v662h-9aa85ccd.xlsx
   python3 reproduce_block_masking.py --folds  /path/Masking_test_Alexandria_v2.xlsx
-  python3 reproduce_block_masking.py --series recovered_series_fixture.csv
-  python3 reproduce_block_masking.py --series recovered_series_fixture.csv --quiet
+  python3 reproduce_block_masking.py
+  python3 reproduce_block_masking.py --quiet
 
-The --series CSV needs columns: indicator,family,year,value,source
-(source is 'recovered' or 'placeholder'; placeholder values are not the real ones and
-the script says which medians they affect).
+The --series CSV needs columns: indicator,family,year,value,source. The shipped file
+marks every row 'workbook:Master'; a source of 'placeholder' marks a value that is not
+the workbook's, and the script says which medians such values affect.
 """
 import argparse
 import collections
@@ -248,12 +248,14 @@ def main():
     src.add_argument('--master', help="Alexandria master workbook (sheet 'Master')")
     src.add_argument('--folds', help='Masking_test_Alexandria_v2.xlsx (sheet folds)')
     src.add_argument('--series', help='CSV: indicator,family,year,value,source '
-                       '(default: data/recovered_series_fixture.csv, the shipped fixture)')
+                       '(default: data/alexandria_block_masking_series.csv)')
     ap.add_argument('--quiet', action='store_true', help='table only, no point lists')
+    ap.add_argument('--dump-series', metavar='PATH',
+                    help='write the nine series as they are read (indicator,family,year,value,source)')
     a = ap.parse_args()
     if not (a.master or a.folds or a.series):
         a.series = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                os.pardir, 'data', 'recovered_series_fixture.csv')
+                                os.pardir, 'data', 'alexandria_block_masking_series.csv')
 
     if a.master:
         series, conflicts, placeholder = load_master(a.master)
@@ -265,6 +267,17 @@ def main():
     else:
         series, fam, conflicts, placeholder = load_csv(a.series)
         base = a.series
+
+    if a.dump_series:
+        with open(a.dump_series, 'w', newline='', encoding='utf-8') as fh:
+            w = csv.writer(fh)
+            w.writerow(['indicator', 'family', 'year', 'value', 'source'])
+            for ind in sorted(series):
+                for y in sorted(series[ind]):
+                    w.writerow([ind, fam.get(ind, ''), y, '%.10g' % series[ind][y],
+                                'workbook:Master' if a.master else 'derived'])
+        print('series written: %s' % a.dump_series)
+        print()
 
     print('base: %s' % base)
     print('series in the design: %d' % len(series))
