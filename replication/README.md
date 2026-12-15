@@ -12,7 +12,7 @@ experiments can be run again rather than taken on trust.
 python3 run_all.py
 ```
 
-About three minutes on one core. It runs the engine in `sim/`, compares three of the
+About five minutes on one core. It runs the engine in `sim/`, compares three of the
 regenerated outputs with the copies shipped in `data/`, then runs the analysis scripts and
 prints the numbers the paper reports beside the values they recompute. It closes by summing
 the three panel counts, 5,570 Brazilian municipalities, 203 global cities and 27 Egyptian
@@ -22,12 +22,16 @@ Narrower runs:
 
 ```
 python3 run_all.py --engine     # engine only, about two minutes
-python3 run_all.py --analysis   # analysis only, seconds; reads data/ and does not simulate
+python3 run_all.py --analysis   # analysis only, about two minutes; reads data/ and does not simulate
+python3 run_all.py --long       # also the long run: the eight recovery methods, about eleven minutes
 ```
 
 Dependencies: Python 3.8 or later with `numpy`, `pandas`, `scipy` (hierarchical clustering in
-`nested_arms.py` and `nested_check.py`) and `openpyxl` (reading the workbooks). Nothing is
-downloaded and nothing is written outside the package.
+`nested_arms.py` and `nested_check.py`), `openpyxl` (reading the workbooks) and `scikit-learn`
+(the M4 arm of `analysis/recovery_methods.py`, iterative imputation over each indicator's
+city-by-year panel; without it that script falls back to a hand-written iterated
+conditional-mean imputer and says so). Nothing is downloaded and nothing is written outside
+the package.
 
 ## Contents
 
@@ -112,6 +116,11 @@ recomputes, so a reader can check a sentence without rerunning the engine.
 | `reproduce_block_masking.py` | Table 10: block masking at a three- and five-year gap, the seven figures of each row against the printed ones, and the three family medians of section 4 (12.8, 18.7, 45.4), from `data/alexandria_block_masking_series.csv`, or from the master workbook itself with `--master`, which also writes that file with `--dump-series` |
 | `reproduce_table2_brazil.py` | Table 2's Brazil column and the figures of section 3 that come from the same panel: eleven values, alpha, the first component, the drop-one minimum, the cross-year correlation, the panel counts and the median rank movement, each against `printed_values` at its printed precision; exits non-zero on any mismatch |
 | `brazil_winsorising.py` | the winsorising figures of section 3, the standardised maximum 9.52, the clipped maximum 2.89 and the rank correlation 0.997, and the dispersion figures of section 6.5.3 that come from the same composite: standard deviation, interquartile range and skewness in each year, the second and third largest municipalities and the count above three, with the 2010 panel printed beside the 2022 figures |
+| `density_term.py` | the documentation-density term of section 6.6: the recovery error at each density and gap band, and what the density adds once the spread between the bracketing values is held fixed |
+| `unit_split.py` | the unit of the split in the transfer test: coverage and median error when the held-out fifth is drawn by cluster and at random, global panel and Brazil, against the in-sample figures |
+| `spread_gate.py` | the spread as a gate: coverage, median error and the gain over accepting every cell as the spread threshold moves, and what refusing cells on the spread does to the composite |
+| `spread_band.py` | the band of section 6.6 and Table 30: the seven spread bands with their cell counts, median errors and the 80 and 95 per cent band widths, then the band fitted on four fifths of the cities and checked on the fifth, which reproduces 79.9 and 94.9 per cent and prints `SPREAD BAND REPRODUCED` |
+| `recovery_methods.py` | the long run: eight recovery methods over the 8,406 interior cells of the basic-services panel, M1 to M5b, each with its coverage, median error and share within five points, and the panel rebuilt from the shipped predictions before anything is compared. About eleven minutes; run it with `run_all.py --long` |
 
 ### The series behind Table 10
 

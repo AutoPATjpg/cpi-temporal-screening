@@ -98,3 +98,62 @@ Full paper, section 6.4. The conference's scope sentence no longer says which st
 system publishes the years a panel runs over. The full paper keeps the qualification there,
 holding the rules for a composite screened over the years such a system publishes, whether
 national or city.
+
+**13. The index is formative, not reflective.**
+Full paper, section 6.5.7, at the fourth rule. The City Prosperity Index is a formative
+composite: its indicators are components of the construct rather than measurements of one
+latent variable, so a low internal coherence does not invalidate it and alpha is not a validity
+test. What it does block is reading a change in the composite as a change in the construct, and
+the fourth rule uses coherence for that question only. The conference leaves the paragraph out
+and keeps the rule and its evidence.
+
+**14. The per-cell guard binds in no cell.**
+Full paper, section 6.1, and step (5) of section 5.3. The guard that refuses a cell carrying an
+error above twice the band tolerance binds in no cell of the Alexandria run, because no band has
+a median inside its tolerance and a cell above it; it therefore changes no accepted band and no
+printed number. A cell inside an accepted band is filled, and a cell inside a refused band stays
+empty however small its own error, with the reason written with the band rather than with the
+cell. The conference keeps the guard in the rule and leaves the finding here.
+
+**15. Egypt as the weakest of the three panels.**
+Full paper, sections 6.5.4 and 6.5.6, and Table 27. Twenty-seven governorates give wide
+intervals, and the panel does not behave as one construct: the seven two-year indicators do not
+form a single dimension, one repeats its first year exactly and another is constant in its first
+year. It is used as the thinnest case, where the rules have to refuse rather than confirm, and
+not as a confirmation of the Brazilian result. The conference reports the Egypt column and the
+finding that the ordering is indicative rather than measured.
+
+**16. The cost of an empty cell against a recovered one.**
+Full paper, section 4.6, Table 15. Independent errors cancel inside a composite mean while a
+missing indicator changes the set the mean runs over. Masking a documented year of the nine
+Alexandria series and recovering it costs 0.36 points at 30 per cent of the indicators hidden,
+against 3.49 for dropping those cells, and 0.57 against 5.88 at 50 per cent. The conference
+keeps the abstract's statement of the asymmetry and leaves the four figures here.
+
+**17. What each environment answers, and how many indicators the test covers.**
+Full paper, sections 6.5.6 and 6.4. Brazil answers whether a ranking can be followed across
+twelve years; the global panel whether the framework holds on the part of the index national
+statistical systems publish; Egypt, the thinnest, whether the result needs a long series. The
+temporal test runs on eight indicators in Brazil, eleven in Egypt and eleven in the global panel,
+one of the eleven Egyptian indicators supporting a test in the full sense, and the 221-city
+cross-section on eighteen; the remaining indicators are covered by the rules' screening
+conditions and by the cost measurement rather than by a recovery test of their own. The
+conference keeps the abstract's scope sentence, that the test is not a demonstration on all 62.
+
+**18. The four conditions at length, and the winsorising rule.**
+Full paper, sections 6.5.7, 5.1 and 6.1. The conference states the four conditions in one
+sentence each and keeps every number they carry: the constant 7.0 for old-age dependency and
+the alpha of -0.302 on six indicators; the 0.82 and 0.79 correlation of literacy with income and
+0.68 and 0.78 with participation, against 0.156 and 0.240 in the global panel; alpha 0.390,
+0.084 and a first component of 24.5 per cent on the within-city change against 0.565 and 0.688
+across cities, and 0.459 between the two Egyptian ends. The full statements of what each
+condition blocks are in the full paper, as is the winsorising rule of section 6.1, where the
+standardised maximum of 9.52 becomes 2.89 at a rank correlation of 0.997.
+
+**19. The rungs, the coverage bounds and the calibration provenance, stated at length.**
+Full paper, sections 5.2, 6.1 and 5.1. The ladder's seven rungs and what each acceptance
+condition states a move down it costs; the coverage bounds of the application, 16.9 to 82.2 in
+2014 and 20.6 to 79.1 in 2024, read as the distance the score could move rather than as
+confidence intervals; and the provenance of the families, densities and tolerances, which come
+from a simulation calibrated on this index and would need their own calibration on another one.
+The conference states each in a sentence and keeps the numbers.

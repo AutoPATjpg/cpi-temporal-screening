@@ -5,6 +5,7 @@
     python3 run_all.py              engine and analysis, about three minutes
     python3 run_all.py --engine     engine only, about two minutes
     python3 run_all.py --analysis   analysis only, seconds (reads data/)
+    python3 run_all.py --long       also the long recovery-method run, about eleven minutes
 
 The engine runs in sim/ and writes its outputs there; three of them are compared with the
 copies shipped in data/, and the analysis scripts print the numbers the paper reports next to
@@ -38,7 +39,10 @@ ANALYSIS = ['final_numbers.py', 'v10b_numbers.py', 'stress_unmeasured_rungs.py',
             'family_leakage.py', 'mnar.py', 'transfer_test.py', 'transfer_sensitivity.py',
             'global_layer.py', 'egypt_unemployment.py', 'egypt_coherence.py', 'inventory_counts.py', 'recovery_real.py',
             'reproduce_block_masking.py', 'reproduce_table2_brazil.py',
-            'brazil_winsorising.py']
+            'brazil_winsorising.py', 'density_term.py', 'unit_split.py', 'spread_gate.py', 'spread_band.py']
+# The long run: the eight recovery methods over the 8,406 interior cells, M4 by iterative imputation.
+# Left out of the default run because it takes about eleven minutes; `--long` runs it.
+LONG = ['recovery_methods.py']
 
 
 def panel_sizes():
@@ -105,6 +109,16 @@ def main():
             print('      ' + l[:150])
         if rc != 0:
             fails += 1
+    if '--long' in sys.argv:
+        print('\nlong runs')
+        for script in LONG:
+            rc, secs, out, err = run(os.path.join('analysis', script), ROOT)
+            tail = [l for l in out.strip().split('\n') if l.strip()][-2:]
+            print('  %-28s %5.1fs  %s' % (script, secs, 'ok' if rc == 0 else 'FAILED'))
+            for l in tail:
+                print('      ' + l[:150])
+            if rc != 0:
+                fails += 1
     fails += panel_sizes()
     print('\n%s' % ('ALL RUNS COMPLETED, no mismatch' if fails == 0 else '%d problem(s)' % fails))
     return 0 if fails == 0 else 1
